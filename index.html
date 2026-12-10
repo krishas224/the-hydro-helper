@@ -5,7 +5,6 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Hydro Helper Dashboard</title>
 
-  <!-- Load Poppins font from Google Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link
@@ -13,12 +12,10 @@
     rel="stylesheet"
   />
 
-  <!-- Link CSS stylesheet -->
   <link rel="stylesheet" href="style.css" />
 </head>
 <body>
   <div class="page-wrapper">
-    <!-- Top header bar with title and connection controls -->
     <header class="top-bar">
       <div>
         <h1>Hydro Helper</h1>
@@ -26,26 +23,22 @@
       </div>
 
       <div class="controls">
-        <!-- Button to connect directly to Arduino over USB (Chrome/Edge) -->
         <button id="connectSerialBtn" class="btn primary-btn" type="button">
           Connect Arduino (USB)
         </button>
 
-        <!-- Button to toggle fake live readings for testing -->
         <button id="simToggleBtn" class="btn secondary-btn" type="button">
           Start Simulated Live
         </button>
       </div>
     </header>
 
-    <!-- Status strip showing connection state and last update time -->
     <section class="status-strip">
       <span>Status: <strong id="connectionStatus">Disconnected</strong></span>
       <span>Threshold: <strong id="thresholdDisplay">600</strong> / 1023</span>
       <span>Last Update: <strong id="lastUpdated">--:--:--</strong></span>
     </section>
 
-    <!-- Main metric cards -->
     <main class="grid">
       <article class="card">
         <h2>Soil Moisture</h2>
@@ -53,7 +46,6 @@
           <span id="moistureValue">--</span>
           <span class="unit">/ 1023</span>
         </div>
-        <!-- Simple visual bar for moisture level -->
         <div class="bar-track">
           <div id="moistureBar" class="bar-fill"></div>
         </div>
@@ -77,7 +69,6 @@
       </article>
     </main>
 
-    <!-- Section displaying your photo and video of the Hydro Helper build -->
     <section class="card media-section">
       <div class="media-header">
         <h2>My Hydro Helper Setup</h2>
@@ -86,7 +77,6 @@
         </p>
       </div>
 
-      <!-- Two-column layout so the photo and video sit side by side cleanly -->
       <div class="media-grid">
         <figure class="media-card">
           <img
@@ -107,7 +97,6 @@
       </div>
     </section>
 
-    <!-- Simple live reading log -->
     <section class="card log-section">
       <h2>Recent Readings</h2>
       <ul id="readingLog" class="log-list">
