@@ -1,7 +1,5 @@
-// Matches the threshold set in the Hydro Helper Arduino code (0 = dry, 1023 = wet)
 const MOISTURE_THRESHOLD = 600;
 
-// Grab elements from the HTML page so we can update them dynamically
 const connectSerialBtn = document.getElementById("connectSerialBtn");
 const simToggleBtn = document.getElementById("simToggleBtn");
 const connectionStatus = document.getElementById("connectionStatus");
@@ -19,19 +17,16 @@ const readingLogEl = document.getElementById("readingLog");
 
 thresholdDisplay.textContent = MOISTURE_THRESHOLD;
 
-// Variables for Web Serial (USB connection to Arduino) and simulation mode
 let serialPort = null;
 let serialReader = null;
 let keepReading = false;
 let simIntervalId = null;
 let simulatedMoisture = 680;
 
-// Format current time as HH:MM:SS
 function getTimeString() {
   return new Date().toLocaleTimeString([], { hour12: false });
 }
 
-// Add a new line to the recent readings list (keeps up to 15 items)
 function addLogEntry(moisture, pumpOn, ledColor) {
   const emptyMsg = readingLogEl.querySelector(".log-empty");
   if (emptyMsg) {
@@ -51,9 +46,7 @@ function addLogEntry(moisture, pumpOn, ledColor) {
   }
 }
 
-// Update all cards and visuals whenever a new reading arrives
 function updateDashboard(moisture, pumpOn, ledColor) {
-  // Clamp value safely between 0 and 1023
   const clamped = Math.max(0, Math.min(1023, Number(moisture)));
   const percent = (clamped / 1023) * 100;
   const isDry = clamped < MOISTURE_THRESHOLD;
@@ -68,7 +61,6 @@ function updateDashboard(moisture, pumpOn, ledColor) {
     moistureLabelEl.textContent = `At or above threshold (${MOISTURE_THRESHOLD}) — soil has enough water.`;
   }
 
-  // Update pump badge
   if (pumpOn) {
     pumpStateEl.textContent = "ON";
     pumpStateEl.className = "badge on";
@@ -79,7 +71,6 @@ function updateDashboard(moisture, pumpOn, ledColor) {
     pumpDetailEl.textContent = "Pump idle — no watering needed right now.";
   }
 
-  // Update LED & buzzer status
   const normalizedLed = (ledColor || (isDry ? "RED" : "GREEN")).toUpperCase();
   if (normalizedLed === "RED" || isDry) {
     ledStateEl.textContent = "RED LED";
@@ -95,7 +86,6 @@ function updateDashboard(moisture, pumpOn, ledColor) {
   addLogEntry(clamped, pumpOn, normalizedLed);
 }
 
-// Parse lines sent from Arduino like: MOISTURE:620,PUMP:0,LED:GREEN
 function parseSerialLine(line) {
   const trimmed = line.trim();
   if (!trimmed) return;
@@ -115,14 +105,12 @@ function parseSerialLine(line) {
   }
 }
 
-// Connect to Arduino over USB using the browser's Web Serial API
 async function connectArduinoSerial() {
   if (!("serial" in navigator)) {
     alert("Web Serial isn't supported in this browser. Try Google Chrome or Microsoft Edge, or use Simulated Live mode.");
     return;
   }
 
-  // Stop simulation if it was running
   stopSimulation();
 
   try {
@@ -145,7 +133,7 @@ async function connectArduinoSerial() {
       if (value) {
         buffer += value;
         const lines = buffer.split("\n");
-        buffer = lines.pop(); // Keep incomplete trailing line for next chunk
+        buffer = lines.pop(); 
         for (const line of lines) {
           parseSerialLine(line);
         }
@@ -160,7 +148,6 @@ async function connectArduinoSerial() {
   }
 }
 
-// Start generating sample live readings so you can test without hardware
 function startSimulation() {
   if (simIntervalId) return;
 
@@ -168,7 +155,6 @@ function startSimulation() {
   simToggleBtn.textContent = "Stop Simulated Live";
 
   simIntervalId = setInterval(() => {
-    // Gently drift moisture up and down around the threshold to test both states
     const step = Math.floor(Math.random() * 90) - 42;
     simulatedMoisture = Math.max(120, Math.min(920, simulatedMoisture + step));
 
